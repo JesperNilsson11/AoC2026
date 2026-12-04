@@ -18,7 +18,7 @@ fn main() {
     let nr = Path::new(file).file_stem().unwrap().to_str().unwrap()[3..]
         .parse::<i32>()
         .unwrap_or(0);
-    let input = fs::read_to_string(file).unwrap();
+    let input = fs::read_to_string("input".to_string() + &nr.to_string() + ".txt").unwrap();
 
     println!("Day {}!", nr);
     println!("{}", part1(&input));
@@ -31,7 +31,8 @@ fn test_part1() {
     let nr = (&Path::new(file).file_stem().unwrap().to_str().unwrap()[3..])
         .parse::<i32>()
         .unwrap_or(0);
-    assert_eq!(0, part1("test".to_string() + &nr.to_string() + ".txt"));
+    let input = fs::read_to_string("test".to_string() + &nr.to_string() + ".txt").unwrap();
+    assert_eq!(0, part1(&input));
 }
 
 #[test]
@@ -40,5 +41,6 @@ fn test_part2() {
     let nr = (&Path::new(file).file_stem().unwrap().to_str().unwrap()[3..])
         .parse::<i32>()
         .unwrap_or(0);
-    assert_eq!(0, part2("test".to_string() + &nr.to_string() + ".txt"));
+    let input = fs::read_to_string("test".to_string() + &nr.to_string() + ".txt").unwrap();
+    assert_eq!(0, part2(&input));
 }
